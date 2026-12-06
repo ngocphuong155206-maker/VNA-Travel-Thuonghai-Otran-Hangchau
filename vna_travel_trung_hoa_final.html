@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khám Phá Trung Hoa: Thượng Hải – Ô Trấn – Hàng Châu | VNA Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1677b8;
+  --blue2:#2d95d6;
+  --deep:#123e63;
+  --ink:#1b2d3b;
+  --muted:#586f82;
+  --pale:#f3f9fc;
+  --line:#dcebf3;
+  --font-heading:'Cormorant Garamond',serif;
+  --font-body:'Be Vietnam Pro',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);color:var(--ink);line-height:1.68;background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Header & Logo */
+header{position:sticky;top:0;background:#ffffffeb;backdrop-filter:blur(14px);z-index:20;border-bottom:1px solid var(--line);transition:0.3s}
+.head{height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;transition:transform 0.25s ease;flex-shrink:0}
+.logo:hover{transform:scale(1.03)}
+.logo-img{height:68px;width:auto;object-fit:contain;mix-blend-mode:multiply}
+
+nav{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:600;color:#3d5d75}
+nav a{position:relative;padding:6px 2px;transition:color 0.2s;white-space:nowrap}
+nav a:hover{color:var(--blue)}
+nav a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--blue);transition:width 0.25s}
+nav a:hover::after{width:100%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:white;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:0 8px 22px #1677b833;transition:all 0.25s ease;cursor:pointer;border:none;white-space:nowrap}
+.btn:hover{background:var(--deep);transform:translateY(-2px);box-shadow:0 12px 26px #123e6340}
+
+/* Hero Section */
+.hero{color:white;min-height:570px;display:flex;align-items:center;background:linear-gradient(95deg,#092b49e6 0%,#0c355999 52%,#0c355926 100%),url('https://images.unsplash.com/photo-1545893835-abaa50cbe628?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:740px;padding:90px 0}
+.tag{display:inline-block;padding:7px 16px;border:1px solid #ffffff8a;border-radius:30px;background:#ffffff20;font-size:12.5px;letter-spacing:1.5px;font-weight:700}
+h1{font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,6vw,72px);line-height:1.12;margin:20px 0 16px}
+.hero p{font-size:18.5px;max-width:630px;color:#edf8ff;margin-bottom:28px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Quick Bar */
+.quick{position:relative;margin-top:-36px;background:white;border-radius:18px;box-shadow:0 14px 40px #153c5c1a;display:grid;grid-template-columns:repeat(3,1fr);padding:22px 10px;border:1px solid var(--line)}
+.quick div{text-align:center;border-right:1px solid var(--line);padding:4px 12px;transition:transform 0.2s}
+.quick div:hover{transform:translateY(-2px)}
+.quick div:last-child{border:0}
+.quick b{display:block;color:var(--deep);font-size:17px}
+.quick small{color:var(--muted);font-size:13.5px}
+
+section{padding:80px 0;scroll-margin-top:95px}
+.kicker{font-size:12.5px;letter-spacing:2px;color:var(--blue);font-weight:700;text-transform:uppercase;display:block}
+h2{font-family:var(--font-heading);font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.22;color:var(--deep);margin:8px 0 16px}
+.lead{max-width:760px;color:var(--muted);margin:0 0 28px;font-size:16.5px}
+
+/* Intro / Overview with Interactive Collage */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.collage{position:relative;height:420px;border-radius:22px;overflow:hidden;box-shadow:0 16px 36px #143d5c22}
+.collage img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease, opacity 0.4s ease}
+.collage:hover img{transform:scale(1.04)}
+.collage-tabs{position:absolute;bottom:14px;left:14px;right:14px;display:flex;gap:8px;background:rgba(18,62,99,0.78);backdrop-filter:blur(8px);padding:6px;border-radius:14px}
+.ctab{flex:1;background:transparent;border:none;color:#d6ecf8;padding:8px 10px;border-radius:10px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;transition:0.2s}
+.ctab.active,.ctab:hover{background:#fff;color:var(--deep)}
+
+/* Places with Interactive Modal/Filter */
+.places{background:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.place{background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px #143d5c12;transition:all 0.3s ease;cursor:pointer;border:1px solid transparent}
+.place:hover{transform:translateY(-7px);box-shadow:0 18px 38px #143d5c22;border-color:var(--blue2)}
+.place-img-wrap{overflow:hidden;height:250px;position:relative}
+.place img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease}
+.place:hover img{transform:scale(1.07)}
+.place-badge{position:absolute;top:14px;right:14px;background:rgba(18,62,99,0.82);color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;backdrop-filter:blur(4px)}
+.place div.place-body{padding:22px}
+.place h3{margin:0 0 8px;color:var(--deep);font-family:var(--font-heading);font-weight:700;font-size:24px}
+.place p{margin:0;color:var(--muted);font-size:15px}
+
+/* Highlights */
+.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.highlight{border:1px solid var(--line);border-radius:18px;padding:24px;background:white;transition:all 0.25s ease}
+.highlight:hover{transform:translateY(-4px);border-color:var(--blue2);box-shadow:0 12px 28px #1677b818}
+.highlight b{display:block;color:var(--deep);font-family:var(--font-heading);font-size:19px;margin-bottom:8px}
+.highlight p{margin:0;color:var(--muted);font-size:15px}
+
+/* Interactive Itinerary & Pricebox */
+.itin{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:start}
+.day-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.d-btn{background:var(--pale);color:var(--deep);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-family:var(--font-body);font-size:13.5px;font-weight:600;cursor:pointer;transition:0.2s}
+.d-btn.active,.d-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+.timeline{border-left:2px solid #c6e1ef;padding-left:24px;margin-left:10px}
+.day{position:relative;padding:14px 18px;margin-bottom:16px;background:#fff;border-radius:14px;border:1px solid var(--line);transition:all 0.25s ease;cursor:pointer}
+.day:hover,.day.highlight-day{border-color:var(--blue);box-shadow:0 8px 22px #1677b818;background:#f8fcff}
+.day:before{content:"";position:absolute;left:-32px;top:22px;width:13px;height:13px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px white,0 0 0 5px #a9d5e9}
+.day h3{margin:0 0 6px;color:var(--deep);font-family:var(--font-heading);font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.day p{margin:0;color:var(--muted);font-size:15px}
+
+.pricebox{background:linear-gradient(145deg,#1677b8,#10446f);color:white;border-radius:22px;padding:30px;position:sticky;top:102px;box-shadow:0 16px 36px #10446f33}
+.pricebox h3{margin:0;color:#e5f5ff;font-size:14px;letter-spacing:1.2px;text-transform:uppercase}
+.price{font-family:var(--font-heading);font-weight:700;font-size:38px;margin:10px 0}
+.price small{font-family:var(--font-body);font-size:15px;font-weight:400}
+.pricebox ul{padding-left:20px;color:#e4f3fb;font-size:15px;margin:16px 0 22px}
+.pricebox li{margin-bottom:8px}
+.pricebox .btn{background:white;color:var(--deep);box-shadow:none;width:100%;text-align:center;margin-top:8px}
+.pricebox .btn:hover{background:#eef8fc}
+
+/* Contact CTA with Prominent VNA Travel Brand */
+.cta-box{background:linear-gradient(180deg,#eef8fc 0%,#ffffff 100%);border-top:1px solid var(--line)}
+.cta-brand{display:inline-flex;flex-direction:column;align-items:center;margin-bottom:14px}
+.cta-logo-wrap{padding:6px 14px;margin-bottom:6px}
+.cta-logo{height:84px;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--blue);border:2px solid var(--blue);padding:11px 24px;border-radius:999px;font-weight:700;font-size:14.5px;transition:0.25s;white-space:nowrap}
+.btn-outline:hover{background:var(--blue);color:white;transform:translateY(-2px)}
+
+/* Footer */
+footer{background:#123e63;color:#eaf6fc;padding:42px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-logo-box{background:#fff;padding:6px 14px;border-radius:12px;display:flex;align-items:center}
+.foot-logo{height:54px;width:auto;object-fit:contain;mix-blend-mode:multiply}
+footer small{color:#c4dce9;font-size:13.5px}
+.foot a:hover{text-decoration:underline;color:#ffffff}
+
+/* Scroll Reveal Animation */
+.reveal{opacity:0;transform:translateY(22px);transition:all 0.65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:980px){
+  nav{display:none}
+  .intro,.itin{grid-template-columns:1fr}
+  .pricebox{position:static}
+  .grid,.highlights{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .head{height:76px;gap:10px}
+  .logo-img{height:52px}
+  .head>.btn{padding:9px 14px;font-size:12.5px}
+  .hero{min-height:480px}
+  .hero-content{padding:64px 0}
+  .hero p{font-size:16px}
+  .quick{grid-template-columns:1fr;gap:12px;margin-top:-24px;padding:18px 14px}
+  .quick div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .quick div:last-child{border:0;padding-bottom:0}
+  .grid,.highlights{grid-template-columns:1fr}
+  .place-img-wrap{height:210px}
+  .collage{height:290px}
+  .collage-tabs{flex-direction:column;gap:4px;bottom:10px;left:10px;right:10px}
+  .ctab{padding:6px 8px;font-size:12px}
+  .timeline{padding-left:18px;margin-left:6px}
+  .day:before{left:-25px;top:20px;width:11px;height:11px}
+  .pricebox{padding:22px}
+  .price{font-size:32px}
+  .cta-logo{height:64px}
+  .cta-actions,.hero-btns{flex-direction:column;align-items:stretch}
+  .btn,.btn-outline{width:100%}
+  .foot{flex-direction:column;align-items:flex-start}
+  section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" title="VNA Travel">
+      <img class="logo-img" src="https://vnatravel.com.vn/wp-content/uploads/2026/03/Nen-ngang-1.png" alt="Logo VNA Travel">
+    </a>
+    <nav>
+      <a href="#tongquan">Tổng quan</a>
+      <a href="#diemden">Điểm đến</a>
+      <a href="#noibat">Điểm nổi bật</a>
+      <a href="#lichtrinh">Lịch trình</a>
+      <a href="#giatour">Giá tour</a>
+      <a href="#lienhe">Liên hệ</a>
+      <a href="https://web.facebook.com/khoadulich.tlu/about" target="_blank" rel="noopener">Livestream 10/12</a>
+    </nav>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSft3uo5XlFWC4TQ9rOqBFWzs6JH3aTX7gFJAd3EQF0w8jejFw/viewform?usp=header" target="_blank" rel="noopener">ĐẶT CHỖ</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="wrap hero-content">
+      <span class="tag">HÀNH TRÌNH 06 NGÀY 05 ĐÊM</span>
+      <h1>KHÁM PHÁ<br>TRUNG HOA</h1>
+      <p>Thượng Hải – Ô Trấn – Hàng Châu<br>Hành trình chạm đến vẻ đẹp giao thoa giữa đô thị hoa lệ, cổ trấn thơ mộng và miền đất Giang Nam trữ tình.</p>
+      <div class="hero-btns">
+        <a class="btn" href="#lichtrinh">KHÁM PHÁ LỊCH TRÌNH</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Info Bar -->
+  <div class="wrap quick">
+    <div>
+      <b>06 ngày / 05 đêm</b>
+      <small>Thời gian tour</small>
+    </div>
+    <div>
+      <b>Sun PhuQuoc Airways</b>
+      <small>Hãng hàng không</small>
+    </div>
+    <div>
+      <b>Visa đoàn</b>
+      <small>Đã bao gồm</small>
+    </div>
+  </div>
+
+  <!-- Section 1: Tổng quan -->
+  <section id="tongquan" class="reveal">
+    <div class="wrap intro">
+      <div>
+        <span class="kicker">VNA TRAVEL · TOUR TRUNG QUỐC</span>
+        <h2>Một hành trình, ba sắc màu Trung Hoa</h2>
+        <p class="lead">Khám phá Thượng Hải sôi động, Ô Trấn cổ kính bên dòng kênh và Hàng Châu thanh bình bên Tây Hồ. Chuyến đi kết hợp trải nghiệm văn hóa, check-in những biểu tượng nổi tiếng và thưởng thức ẩm thực địa phương.</p>
+        <a class="btn" href="#giatour">XEM GIÁ TOUR</a>
+      </div>
+      <div class="collage">
+        <img id="collageImg" src="https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?auto=format&fit=crop&w=1100&q=85" alt="Ba sắc màu Trung Hoa">
+        <div class="collage-tabs">
+          <button class="ctab active" onclick="switchCollage(0, this)">Thượng Hải hiện đại</button>
+          <button class="ctab" onclick="switchCollage(1, this)">Ô Trấn cổ kính</button>
+          <button class="ctab" onclick="switchCollage(2, this)">Hàng Châu thơ mộng</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Điểm đến -->
+  <section class="places reveal" id="diemden">
+    <div class="wrap">
+      <span class="kicker">BA ĐIỂM ĐẾN ĐẶC SẮC</span>
+      <h2>Điểm đến trong hành trình</h2>
+      <p class="lead">Ba điểm đến với ba nét quyến rũ riêng, tạo nên chuyến khám phá trọn vẹn vùng Giang Nam.</p>
+      <div class="grid">
+        <article class="place" onclick="filterDays('th')">
+          <div class="place-img-wrap">
+            <img src="https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?auto=format&fit=crop&w=900&q=85" alt="Bến Thượng Hải và Lục Gia Chủy">
+            <span class="place-badge">Đô thị hoa lệ</span>
+          </div>
+          <div class="place-body">
+            <h3>Thượng Hải</h3>
+            <p>Thành phố hiện đại với Lục Gia Chủy, Bến Thượng Hải, phố Nam Kinh, Tân Thiên Địa và những góc phố sôi động.</p>
+          </div>
+        </article>
+        <article class="place" onclick="filterDays('ot')">
+          <div class="place-img-wrap">
+            <img src="https://images.unsplash.com/photo-1599571234909-29ed5d1321d6?auto=format&fit=crop&w=900&q=85" alt="Cổ trấn Ô Trấn bên dòng kênh">
+            <span class="place-badge">Cổ trấn 1.300 năm</span>
+          </div>
+          <div class="place-body">
+            <h3>Ô Trấn</h3>
+            <p>Cổ trấn Giang Nam yên bình với kênh đào, cầu đá, mái nhà cổ và trải nghiệm Hán phục tại khu Tây Sách.</p>
+          </div>
+        </article>
+        <article class="place" onclick="filterDays('hc')">
+          <div class="place-img-wrap">
+            <img src="https://images.unsplash.com/photo-1537531383496-0574b1432563?auto=format&fit=crop&w=900&q=85" alt="Tây Hồ Hàng Châu thơ mộng">
+            <span class="place-badge">Miền đất Giang Nam</span>
+          </div>
+          <div class="place-body">
+            <h3>Hàng Châu</h3>
+            <p>Thành phố thơ mộng bên Tây Hồ, Liễu Lãng Văn Oanh, phố cổ Thanh Hà Phường và hương trà Long Tỉnh đặc trưng.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Điểm nổi bật -->
+  <section id="noibat" class="reveal">
+    <div class="wrap">
+      <span class="kicker">TRẢI NGHIỆM ĐÁNG NHỚ</span>
+      <h2>Những điều làm nên chuyến đi</h2>
+      <div class="highlights">
+        <div class="highlight">
+          <b>Khách sạn tiêu chuẩn 4–5 sao</b>
+          <p>Tặng 01 đêm nghỉ dưỡng tại khách sạn 5 sao ngoài Ô Trấn; các đêm còn lại lưu trú tại khách sạn tiêu chuẩn 4 sao địa phương (Hàng Châu &amp; Thượng Hải).</p>
+        </div>
+        <div class="highlight">
+          <b>Trải nghiệm Hán phục</b>
+          <p>Tặng trải nghiệm mặc Hán phục tại Ô Trấn (bao gồm trang phục, không bao gồm trang điểm và chụp ảnh).</p>
+        </div>
+        <div class="highlight">
+          <b>Ẩm thực Trung Hoa</b>
+          <p>Thưởng thức 01 bữa lẩu Trung Hoa đặc sắc cùng các bữa ăn theo chương trình.</p>
+        </div>
+        <div class="highlight">
+          <b>Khám phá Tây Hồ</b>
+          <p>Tham quan Tây Hồ và các điểm nổi bật tại Hàng Châu (không bao gồm du thuyền).</p>
+        </div>
+        <div class="highlight">
+          <b>Check-in Thượng Hải</b>
+          <p>Lục Gia Chủy, Bến Thượng Hải, phố Nam Kinh và Tân Thiên Địa.</p>
+        </div>
+        <div class="highlight">
+          <b>Đồng hành trọn tuyến</b>
+          <p>Hướng dẫn viên suốt tuyến từ Việt Nam và hướng dẫn viên địa phương đồng hành theo chương trình.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Lịch trình & Giá tour -->
+  <section id="lichtrinh" class="reveal">
+    <div class="wrap">
+      <span class="kicker">CHƯƠNG TRÌNH CHI TIẾT</span>
+      <h2>Lịch trình 6 ngày 5 đêm</h2>
+      <p class="lead">Thứ tự tham quan có thể thay đổi theo tình hình thực tế nhưng vẫn đảm bảo các điểm trong chương trình.</p>
+
+      <div class="day-filter" id="dayFilterBar">
+        <button class="d-btn active" data-filter="all" onclick="applyFilter('all', this)">Tất cả 6 ngày</button>
+        <button class="d-btn" data-filter="ot" onclick="applyFilter('ot', this)">Ngày tại Ô Trấn</button>
+        <button class="d-btn" data-filter="hc" onclick="applyFilter('hc', this)">Ngày tại Hàng Châu</button>
+        <button class="d-btn" data-filter="th" onclick="applyFilter('th', this)">Ngày tại Thượng Hải</button>
+      </div>
+
+      <div class="itin">
+        <div class="timeline">
+          <div class="day" data-city="th">
+            <h3>Ngày 1 · Hà Nội – Thượng Hải</h3>
+            <p>Đón đoàn tại Hà Nội, di chuyển ra sân bay Nội Bài. Bay chuyến 9G674 HAN–PVG (23:05–03:00), nghỉ đêm trên máy bay.</p>
+          </div>
+          <div class="day" data-city="th ot">
+            <h3>Ngày 2 · Thượng Hải – Ô Trấn</h3>
+            <p>Đến Thượng Hải, ăn sáng, di chuyển đến Ô Trấn. Tham quan Tây Sách, trải nghiệm Hán phục. Nghỉ đêm tại khách sạn 5 sao ngoài Ô Trấn.</p>
+          </div>
+          <div class="day" data-city="ot hc">
+            <h3>Ngày 3 · Ô Trấn – Hàng Châu</h3>
+            <p>Tham quan Tây Hồ (không đi thuyền), Liễu Lãng Văn Oanh, đường Nam Sơn, phố cổ Thanh Hà Phường, Nhà Đồng Giang Nam, cửa hàng tơ lụa và trà Long Tỉnh. Tự chọn show Tống Thành Thiên Cổ Tình: 380 RMB.</p>
+          </div>
+          <div class="day" data-city="hc th">
+            <h3>Ngày 4 · Hàng Châu – Thượng Hải</h3>
+            <p>Tham quan Lục Gia Chủy, Bến Thượng Hải, điểm chụp ảnh Starbucks và du thuyền LV bên ngoài, phố Nam Kinh, Tân Thiên Địa; ghé điểm mua sắm trang sức. Tự chọn du thuyền sông Hoàng Phố: 200 RMB.</p>
+          </div>
+          <div class="day" data-city="th">
+            <h3>Ngày 5 · Thượng Hải</h3>
+            <p>Tham quan Bắc Bến Thượng Hải, REI Coffee, cửa hàng thuốc Trung Hoa, đường Vũ Khang và khu thương mại Miếu Thành Hoàng.</p>
+          </div>
+          <div class="day" data-city="th">
+            <h3>Ngày 6 · Thượng Hải – Hà Nội</h3>
+            <p>Trả phòng sớm, ra sân bay đáp chuyến 9G675 PVG–HAN (04:15–06:55). Về đến Hà Nội, kết thúc chương trình.</p>
+          </div>
+        </div>
+
+        <aside class="pricebox" id="giatour">
+          <h3>GIÁ TOUR TRỌN GÓI</h3>
+          <div class="price">10.990.000đ <small>/ khách người lớn</small></div>
+          <ul>
+            <li>Trẻ em (từ 02 - dưới 10 tuổi): 90%</li>
+            <li>Trẻ em dưới 2 tuổi: 30%</li>
+          </ul>
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSft3uo5XlFWC4TQ9rOqBFWzs6JH3aTX7gFJAd3EQF0w8jejFw/viewform?usp=header" target="_blank" rel="noopener">ĐĂNG KÝ TƯ VẤN / ĐẶT CHỖ</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Liên hệ -->
+  <section class="cta-box reveal" id="lienhe">
+    <div class="wrap" style="text-align:center">
+      <div class="cta-brand">
+        <div class="cta-logo-wrap">
+          <img class="cta-logo" src="https://vnatravel.com.vn/wp-content/uploads/2026/03/Nen-ngang-1.png" alt="Logo VNA Travel">
+        </div>
+      </div>
+      <h2>Bạn đã sẵn sàng khám phá Trung Hoa</h2>
+      <p class="lead" style="margin:0 auto 24px">Để được tư vấn chương trình và đăng ký giữ chỗ, vui lòng gửi thông tin qua biểu mẫu, theo dõi Livestream 10/12 hoặc ghé thăm website chính thức của VNA Travel.</p>
+      <div class="cta-actions">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSft3uo5XlFWC4TQ9rOqBFWzs6JH3aTX7gFJAd3EQF0w8jejFw/viewform?usp=header" target="_blank" rel="noopener">ĐĂNG KÍ TƯ VẤN TOUR / ĐẶT CHỖ</a>
+        <a class="btn" href="https://web.facebook.com/khoadulich.tlu/about" target="_blank" rel="noopener">LIVESTREAM 10/12</a>
+        <a class="btn-outline" href="https://vnatravel.com.vn/" target="_blank" rel="noopener">TRUY CẬP WEBSITE VNA TRAVEL</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <div class="foot-logo-box">
+        <img class="foot-logo" src="https://vnatravel.com.vn/wp-content/uploads/2026/03/Nen-ngang-1.png" alt="Logo VNA Travel">
+      </div>
+      <div>
+        <b style="font-size:20px;font-family:var(--font-heading)">VNA TRAVEL</b><br>
+        <small>Vững bước cùng bạn</small>
+      </div>
+    </div>
+    <div>
+      Hotline: 090 902 1818<br>
+      Email: info@vnatravel.com.vn<br>
+      Website: <a href="https://vnatravel.com.vn/" target="_blank" rel="noopener">vnatravel.com.vn</a>
+    </div>
+    <div>
+      <small>© Công ty Cổ phần Du lịch và Tổ chức sự kiện Việt Mỹ</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+const collageImages = [
+  "https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?auto=format&fit=crop&w=1100&q=85",
+  "https://images.unsplash.com/photo-1599571234909-29ed5d1321d6?auto=format&fit=crop&w=1100&q=85",
+  "https://images.unsplash.com/photo-1537531383496-0574b1432563?auto=format&fit=crop&w=1100&q=85"
+];
+
+function switchCollage(idx, btn){
+  const img = document.getElementById('collageImg');
+  img.style.opacity = 0;
+  setTimeout(() => {
+    img.src = collageImages[idx];
+    img.style.opacity = 1;
+  }, 180);
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+function applyFilter(city, btn){
+  document.querySelectorAll('.d-btn').forEach(b => b.classList.remove('active'));
+  if(btn){
+    btn.classList.add('active');
+  } else {
+    const targetBtn = document.querySelector(`.d-btn[data-filter="${city}"]`);
+    if(targetBtn) targetBtn.classList.add('active');
+  }
+
+  document.querySelectorAll('.timeline .day').forEach(day => {
+    const cities = (day.getAttribute('data-city') || '').split(' ');
+    if(city === 'all' || cities.includes(city)){
+      day.style.display = 'block';
+      if(city !== 'all'){
+        day.classList.add('highlight-day');
+      } else {
+        day.classList.remove('highlight-day');
+      }
+    } else {
+      day.style.display = 'none';
+      day.classList.remove('highlight-day');
+    }
+  });
+}
+
+function filterDays(city){
+  const section = document.getElementById('lichtrinh');
+  applyFilter(city, null);
+  if(section){
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
